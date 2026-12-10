@@ -6,6 +6,9 @@ import java.time.temporal.ChronoUnit;
 
 import org.springframework.stereotype.Service;
 
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
+
 @Service
 public class MeasureService {
 
@@ -15,6 +18,8 @@ public class MeasureService {
         this.store = store;
     }
 
+    @CircuitBreaker(name = "measureStore")
+    @Retry(name = "measureStore")
     public MeasureReceipt ingest(String idempotencyKey, MeasureRequest request) {
         String deviceId = required(request.deviceId(), "deviceId", 100);
         String areaId = required(request.areaId(), "areaId", 100);

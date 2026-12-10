@@ -5,6 +5,8 @@ spring:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/hortiqd}
     username: ${SPRING_DATASOURCE_USERNAME:hortiqd}
     password: ${SPRING_DATASOURCE_PASSWORD:hortiqd}
+    hikari:
+      connection-timeout: 5000
   jpa:
     hibernate:
       ddl-auto: update
@@ -38,17 +40,18 @@ resilience4j:
     instances:
       measureStore:
         slidingWindowType: COUNT_BASED
-        slidingWindowSize: 4
-        minimumNumberOfCalls: 2
+        slidingWindowSize: 20
+        minimumNumberOfCalls: 10
         failureRateThreshold: 50
         slowCallDurationThreshold: 600ms
         slowCallRateThreshold: 50
         permittedNumberOfCallsInHalfOpenState: 1
         waitDurationInOpenState: 15s
         automaticTransitionFromOpenToHalfOpenEnabled: false
-        eventConsumerBufferSize: 20
+        eventConsumerBufferSize: 2000
         recordExceptions:
           - org.springframework.dao.DataAccessException
+          - org.springframework.transaction.CannotCreateTransactionException
         ignoreExceptions:
           - com.hortiqd.ingestion.IdempotencyConflictException
       aiResults:
@@ -60,8 +63,8 @@ resilience4j:
         slowCallRateThreshold: 50
         permittedNumberOfCallsInHalfOpenState: 1
         waitDurationInOpenState: 15s
-        automaticTransitionFromOpenToHalfOpenEnabled: false
-        eventConsumerBufferSize: 20
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        eventConsumerBufferSize: 2000
 
   retry:
     retryAspectOrder: 2
@@ -78,7 +81,7 @@ resilience4j:
           - org.springframework.dao.TransientDataAccessException
           - org.springframework.dao.DataAccessResourceFailureException
           - org.springframework.transaction.CannotCreateTransactionException
-        eventConsumerBufferSize: 20
+        eventConsumerBufferSize: 2000
       aiResults:
         maxAttempts: 3
         waitDuration: 150ms
@@ -90,7 +93,7 @@ resilience4j:
         retryExceptions:
           - java.io.IOException
           - java.util.concurrent.TimeoutException
-        eventConsumerBufferSize: 20
+        eventConsumerBufferSize: 2000
 
   timelimiter:
     instances:
@@ -115,9 +118,9 @@ resilience4j:
         limitForPeriod: 4
         limitRefreshPeriod: 1s
         timeoutDuration: 0
-        eventConsumerBufferSize: 20
+        eventConsumerBufferSize: 2000
       aiResults:
         limitForPeriod: 4
         limitRefreshPeriod: 1s
         timeoutDuration: 0
-        eventConsumerBufferSize: 20
+        eventConsumerBufferSize: 2000

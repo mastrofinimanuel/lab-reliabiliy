@@ -1,0 +1,226 @@
+﻿=== RETRIES ===
+{
+    "retries":  [
+                    "aiResults",
+                    "measureStore"
+                ]
+}
+=== RETRY EVENTS ===
+{
+    "retryEvents":  [
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:16:59.161993939Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:16:59.161997083Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:01.211271992Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:01.213887900Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:01.214031951Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:01.215201428Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:03.253978811Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:03.254758404Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:03.258181197Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:03.259617777Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:05.303925526Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:05.307270926Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:05.308160388Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:05.308160428Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:07.348935636Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is HALF_OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:07.348935649Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is HALF_OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:17:07.350442010Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is HALF_OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "RETRY",
+                            "creationTime":  "2026-12-10T17:21:18.545696662Z[Etc/UTC]",
+                            "errorMessage":  "org.springframework.dao.DataAccessResourceFailureException: Unable to acquire JDBC Connection [HikariPool-1 - Connection is not available, request timed out after 5001ms (total=0, active=0, idle=0, waiting=0)] [n/a]",
+                            "numberOfAttempts":  1
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "RETRY",
+                            "creationTime":  "2026-12-10T17:21:23.791328837Z[Etc/UTC]",
+                            "errorMessage":  "org.springframework.dao.DataAccessResourceFailureException: Unable to acquire JDBC Connection [HikariPool-1 - Connection is not available, request timed out after 5000ms (total=0, active=0, idle=0, waiting=0)] [n/a]",
+                            "numberOfAttempts":  2
+                        },
+                        {
+                            "retryName":  "measureStore",
+                            "type":  "IGNORED_ERROR",
+                            "creationTime":  "2026-12-10T17:21:24.352106568Z[Etc/UTC]",
+                            "errorMessage":  "io.github.resilience4j.circuitbreaker.CallNotPermittedException: CircuitBreaker \u0027measureStore\u0027 is OPEN and does not permit further calls",
+                            "numberOfAttempts":  0
+                        }
+                    ]
+}
+=== CIRCUIT BREAKERS ===
+{
+    "circuitBreakers":  {
+                            "aiResults":  {
+                                              "failureRate":  "-1.0%",
+                                              "slowCallRate":  "-1.0%",
+                                              "failureRateThreshold":  "50.0%",
+                                              "slowCallRateThreshold":  "50.0%",
+                                              "bufferedCalls":  0,
+                                              "failedCalls":  0,
+                                              "slowCalls":  0,
+                                              "slowFailedCalls":  0,
+                                              "notPermittedCalls":  0,
+                                              "state":  "CLOSED"
+                                          },
+                            "measureStore":  {
+                                                 "failureRate":  "50.0%",
+                                                 "slowCallRate":  "50.0%",
+                                                 "failureRateThreshold":  "50.0%",
+                                                 "slowCallRateThreshold":  "50.0%",
+                                                 "bufferedCalls":  4,
+                                                 "failedCalls":  2,
+                                                 "slowCalls":  2,
+                                                 "slowFailedCalls":  2,
+                                                 "notPermittedCalls":  1,
+                                                 "state":  "OPEN"
+                                             }
+                        }
+}
+=== LOGS LAB-INGESTION (ULTIMI 3 MINUTI) ===
+2026-12-10T17:21:13.539Z  WARN 1 --- [ingestion] [nio-8080-exec-8] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@5dc714e3 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-10T17:21:13.544Z  WARN 1 --- [ingestion] [nio-8080-exec-8] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@51a40435 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-10T17:21:13.546Z  WARN 1 --- [ingestion] [nio-8080-exec-8] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@558a711b (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-10T17:21:13.548Z  WARN 1 --- [ingestion] [nio-8080-exec-8] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@29017f5a (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-10T17:21:13.551Z  WARN 1 --- [ingestion] [nio-8080-exec-8] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@100cf7f5 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-10T17:21:13.553Z  WARN 1 --- [ingestion] [nio-8080-exec-8] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@40bc93a5 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-10T17:21:13.555Z  WARN 1 --- [ingestion] [nio-8080-exec-8] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@635067e2 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-10T17:21:13.557Z  WARN 1 --- [ingestion] [nio-8080-exec-8] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@ba4e245 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-10T17:21:13.559Z  WARN 1 --- [ingestion] [nio-8080-exec-8] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@5bc1ef4e (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-10T17:21:13.561Z  WARN 1 --- [ingestion] [nio-8080-exec-8] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection org.postgresql.jdbc.PgConnection@53b35e76 (This connection has been closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-10T17:21:18.539Z  WARN 1 --- [ingestion] [nio-8080-exec-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 08001
+2026-12-10T17:21:18.539Z ERROR 1 --- [ingestion] [nio-8080-exec-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : HikariPool-1 - Connection is not available, request timed out after 5001ms (total=0, active=0, idle=0, waiting=0)
+2026-12-10T17:21:18.540Z ERROR 1 --- [ingestion] [nio-8080-exec-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : The connection attempt failed.
+2026-12-10T17:21:23.747Z  WARN 1 --- [ingestion] [nio-8080-exec-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 08001
+2026-12-10T17:21:23.748Z ERROR 1 --- [ingestion] [nio-8080-exec-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : HikariPool-1 - Connection is not available, request timed out after 5000ms (total=0, active=0, idle=0, waiting=0)
+2026-12-10T17:21:23.749Z ERROR 1 --- [ingestion] [nio-8080-exec-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : The connection attempt failed.
+2026-12-10T17:22:18.537Z  WARN 1 --- [ingestion] [onnection-adder] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Pool is empty, failed to create/setup connection (e1f337ba-e2fc-4a16-a279-27f40283a84f)
+
+org.postgresql.util.PSQLException: The connection attempt failed.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:437) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:290) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.Driver.makeConnection(Driver.java:448) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.Driver.connect(Driver.java:298) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144) ~[HikariCP-6.3.3.jar!/:na]
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:370) ~[HikariCP-6.3.3.jar!/:na]
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:207) ~[HikariCP-6.3.3.jar!/:na]
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488) ~[HikariCP-6.3.3.jar!/:na]
+	at com.zaxxer.hikari.pool.HikariPool$PoolEntryCreator.call(HikariPool.java:752) ~[HikariCP-6.3.3.jar!/:na]
+	at com.zaxxer.hikari.pool.HikariPool$PoolEntryCreator.call(HikariPool.java:731) ~[HikariCP-6.3.3.jar!/:na]
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source) ~[na:na]
+	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+Caused by: java.net.UnknownHostException: postgres
+	at java.base/sun.nio.ch.NioSocketImpl.connect(Unknown Source) ~[na:na]
+	at java.base/java.net.SocksSocketImpl.connect(Unknown Source) ~[na:na]
+	at java.base/java.net.Socket.connect(Unknown Source) ~[na:na]
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:271) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.PGStream.<init>(PGStream.java:132) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:219) ~[postgresql-42.7.11.jar!/:42.7.11]
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:365) ~[postgresql-42.7.11.jar!/:42.7.11]
+	... 14 common frames omitted
+
