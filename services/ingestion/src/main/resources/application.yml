@@ -1,0 +1,123 @@
+spring:
+  application:
+    name: ingestion
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/hortiqd}
+    username: ${SPRING_DATASOURCE_USERNAME:hortiqd}
+    password: ${SPRING_DATASOURCE_PASSWORD:hortiqd}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  sql:
+      init:
+        mode: always
+server:
+  port: 8080
+
+ai-results:
+  base-url: ${AI_RESULTS_URL:http://ai-results:8081}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,circuitbreakers,circuitbreakerevents,retries,retryevents,ratelimiters,ratelimiterevents,bulkheads,bulkheadevents,timelimiters,timelimiterevents
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+resilience4j:
+  circuitbreaker:
+    circuitBreakerAspectOrder: 1
+    instances:
+      measureStore:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 4
+        minimumNumberOfCalls: 2
+        failureRateThreshold: 50
+        slowCallDurationThreshold: 600ms
+        slowCallRateThreshold: 50
+        permittedNumberOfCallsInHalfOpenState: 1
+        waitDurationInOpenState: 15s
+        automaticTransitionFromOpenToHalfOpenEnabled: false
+        eventConsumerBufferSize: 20
+        recordExceptions:
+          - org.springframework.dao.DataAccessException
+        ignoreExceptions:
+          - com.hortiqd.ingestion.IdempotencyConflictException
+      aiResults:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 4
+        minimumNumberOfCalls: 2
+        failureRateThreshold: 50
+        slowCallDurationThreshold: 500ms
+        slowCallRateThreshold: 50
+        permittedNumberOfCallsInHalfOpenState: 1
+        waitDurationInOpenState: 15s
+        automaticTransitionFromOpenToHalfOpenEnabled: false
+        eventConsumerBufferSize: 20
+
+  retry:
+    retryAspectOrder: 2
+    instances:
+      measureStore:
+        maxAttempts: 3
+        waitDuration: 200ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        exponentialMaxWaitDuration: 1s
+        enableRandomizedWait: true
+        randomizedWaitFactor: 0.5
+        retryExceptions:
+          - org.springframework.dao.TransientDataAccessException
+          - org.springframework.dao.DataAccessResourceFailureException
+          - org.springframework.transaction.CannotCreateTransactionException
+        eventConsumerBufferSize: 20
+      aiResults:
+        maxAttempts: 3
+        waitDuration: 150ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        exponentialMaxWaitDuration: 1s
+        enableRandomizedWait: true
+        randomizedWaitFactor: 0.5
+        retryExceptions:
+          - java.io.IOException
+          - java.util.concurrent.TimeoutException
+        eventConsumerBufferSize: 20
+
+  timelimiter:
+    instances:
+      aiResults:
+        timeoutDuration: 700ms
+        cancelRunningFuture: true
+
+  bulkhead:
+    bulkheadAspectOrder: 4
+    instances:
+      ingestion:
+        maxConcurrentCalls: 8
+        maxWaitDuration: 0
+      aiResults:
+        maxConcurrentCalls: 2
+        maxWaitDuration: 0
+
+  ratelimiter:
+    rateLimiterAspectOrder: 3
+    instances:
+      ingestion:
+        limitForPeriod: 4
+        limitRefreshPeriod: 1s
+        timeoutDuration: 0
+        eventConsumerBufferSize: 20
+      aiResults:
+        limitForPeriod: 4
+        limitRefreshPeriod: 1s
+        timeoutDuration: 0
+        eventConsumerBufferSize: 20

@@ -1,0 +1,108 @@
+_format_version: "3.0"
+
+services:
+  - name: whoami-service
+    url: http://whoami:80
+    routes:
+      - name: whoami-route
+        paths:
+          - /whoami
+        strip_path: true
+
+      - name: admin-route
+        paths:
+          - /admin
+        strip_path: true
+      - name: jwt-lavoratori-route
+        paths:
+          - /api/lavoratori
+        strip_path: true
+  - name: ingestion-service
+    url: http://ingestion:8080
+    routes:
+      - name: measures-route
+        paths:
+          - /measures
+        methods:
+          - POST
+        strip_path: false
+
+consumers:
+  - username: manuel
+    keyauth_credentials:
+      - key: "lab-key-2026-7f3a9c"
+
+  - username: admin
+    keyauth_credentials:
+      - key: "lab-admin-key-2026"
+  - username: keycloak
+    jwt_secrets:
+      - key: http://localhost:8080/realms/lab-edilizia
+        algorithm: RS256
+        rsa_public_key: |
+          -----BEGIN PUBLIC KEY-----
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtzi+lITGj4DgCdRNr02h
+          SGEVkWDkulmC/VchoKBmAxxpS9slQLmGfseXei8LB8/3DLiiczyAYlxUqTfEgpod
+          LMn1EHwFyCeiDPrW1rVZLxdGRvK3fIFHVFjYXf9RnytGWS/+bjpU1iLrv5dA0Suk
+          HAMl9BrtPMtrhOJdrPlNdZQYPQowdXAaLHBbT8NcTyNy7T6Zyuv+Uifw9YSESK1Y
+          IWLeybTxHL23hIAwaoT092imXhHPAvrEHJ6MGzgJOXYpdGIZOxch1eZMzy2m4nGf
+          RUx12SpAei2iS3huv2OuLLAG92y+zpalV05mP2oEoE6kGs7QZq1nQXRhQ4aVS3Cm
+          6wIDAQAB
+          -----END PUBLIC KEY-----
+
+acls:
+  - consumer: manuel
+    group: standard
+
+  - consumer: admin
+    group: admin
+
+plugins:
+  - name: rate-limiting
+    config:
+      minute: 5
+      policy: local
+
+  - name: acl
+    route: admin-route
+    config:
+      allow:
+        - admin
+      hide_groups_header: false
+  - name: opentelemetry
+    config:
+      endpoint: http://otel-collector:4318/v1/traces
+      header_type: w3c
+  # API Key soltanto sulle route legacy
+  - name: key-auth
+    route: whoami-route
+    config:
+      key_names:
+        - apikey
+      hide_credentials: true
+
+  - name: key-auth
+    route: admin-route
+    config:
+      key_names:
+        - apikey
+      hide_credentials: true
+
+  # Verifica firma JWT RS256
+  - name: jwt
+    route: jwt-lavoratori-route
+    config:
+      key_claim_name: iss
+      claims_to_verify:
+        - exp
+
+  # Verifica audience
+  - name: audience-check
+    route: jwt-lavoratori-route
+    config:
+      expected_audience: edilizia-apix
+
+  - name: prometheus
+    config:
+      status_code_metrics: true
+      latency_metrics: true
